@@ -1,50 +1,66 @@
-const researchThemes = [
-  "Reliable and interpretable machine learning",
-  "LLM evaluation, hallucination detection, and trust signalling",
-  "Data engineering for analytical and real-time systems",
-  "Applied statistical modelling for decision support",
+const navItems = [
+  { href: "#about", label: "About" },
+  { href: "#news", label: "News" },
+  { href: "#education", label: "Education" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#awards", label: "Awards" },
 ];
 
-const coursework = [
+const researchInterests = [
+  "Trustworthy AI and LLM evaluation",
+  "Machine learning and data mining",
+  "Data engineering and real-time analytics",
+  "Applied statistical modelling",
+];
+
+const newsItems = [
   {
-    code: "COMP5318",
-    title: "Machine Learning and Data Mining",
-    note: "supervised learning, model evaluation, and practical ML workflows",
+    date: "2026-07",
+    text: "Launched my personal academic homepage for PhD applications and external collaboration.",
   },
   {
-    code: "COMP5310",
-    title: "Principles of Data Science",
-    note: "data analysis pipeline design and data-driven reasoning",
+    date: "2026-06",
+    text: "Completed COMP5703 Information Technology Capstone Project with 91/100 (High Distinction).",
   },
   {
-    code: "COMP5339",
-    title: "Data Engineering",
-    note: "data pipelines, warehousing, and streaming-oriented system design",
+    date: "2026-02",
+    text: "Finished my internship at Ouyeel Cloud Commerce, focusing on logistics forecasting and dispatching support.",
   },
   {
-    code: "STAT5003",
-    title: "Computational Statistical Methods",
-    note: "statistical computation and applied quantitative methods",
+    date: "2025-09",
+    text: "Completed COMP5310 Principles of Data Science and COMP5348 Enterprise Scale Software Architecture with solid project outcomes.",
   },
   {
-    code: "COMP9120",
-    title: "Database Management Systems",
-    note: "relational design, SQL, and database implementation fundamentals",
-  },
-  {
-    code: "INFO5992",
-    title: "Understanding IT Innovations",
-    note: "innovation strategy, emerging technologies, and commercialisation",
+    date: "2024-06",
+    text: "Began my Master of Engineering at the University of Sydney in Computer Science (Data Science and AI).",
   },
 ];
 
-const projects = [
+const educationItems = [
   {
-    title: "Failure-Aware LLMs: Predicting and Signalling Untrustworthy Outputs",
-    meta: "University of Sydney COMP5703 Capstone Project | 2026 | 91/100 (HD)",
+    school: "University of Sydney",
+    period: "2024 - 2026",
+    detail:
+      "Master of Engineering (Computer Science: Data Science and Artificial Intelligence)",
+    note: "Selected coursework: Machine Learning and Data Mining, Principles of Data Science, Data Engineering, Computational Statistical Methods, Database Management Systems.",
+  },
+  {
+    school: "China University of Mining and Technology Yinchuan College",
+    period: "2018 - 2022",
+    detail: "Bachelor of Engineering in Surveying and Mapping Engineering (UAV Track)",
+    note: "Average mark: 85.38/100.",
+  },
+];
+
+const projectItems = [
+  {
+    title:
+      "Failure-Aware LLMs: Predicting and Signalling Untrustworthy Outputs Across Tasks",
+    meta: "University of Sydney COMP5703 Capstone Project | 2026",
     bullets: [
-      "Built and evaluated a failure-aware LLM assessment pipeline that combines semantic signals, uncertainty proxies, and trust-tier assignment.",
-      "Worked on HaluEval across four task types with 64,507 labelled samples and an 80/10/10 train-validation-test split.",
+      "Built and evaluated a failure-aware LLM assessment pipeline combining semantic signals, uncertainty proxies, and trust-tier assignment.",
+      "Worked with HaluEval across four task types and 64,507 labelled samples using an 80/10/10 train-validation-test split.",
       "Final model achieved AUROC 0.9247, AUPR 0.9251, Accuracy 83.52%, and ECE 0.0355 on the held-out test set.",
     ],
   },
@@ -52,195 +68,207 @@ const projects = [
     title: "Australian Electricity Data Warehouse and Real-Time Monitoring Platform",
     meta: "University of Sydney COMP5339 Project | 2026",
     bullets: [
-      "Integrated offline data warehousing and real-time streaming into a unified electricity data engineering project.",
-      "Combined official Australian electricity, emissions, renewable facility, and regional industry datasets using Python, DuckDB, MQTT, Streamlit, and REST APIs.",
+      "Integrated offline warehousing and real-time streaming into a unified electricity data engineering workflow.",
+      "Combined Australian electricity, emissions, renewable facility, and regional industry datasets using Python, DuckDB, MQTT, Streamlit, and REST APIs.",
       "Built analytical and monitoring workflows over 716,454 five-minute facility-level observations across 538 facilities.",
     ],
   },
 ];
 
-const experience = [
+const experienceItems = [
   {
-    title: "Data Science and Algorithm Engineer",
+    role: "Data Science and Algorithm Engineer",
     org: "Ouyeel Cloud Commerce Co., Ltd.",
-    date: "Nov 2025 – Feb 2026",
+    period: "Nov 2025 - Feb 2026",
     bullets: [
-      "Contributed to end-to-end logistics forecasting pipelines for steel manufacturing, covering data cleaning, feature engineering, modelling, and evaluation.",
+      "Contributed to logistics forecasting pipelines for steel manufacturing, covering data cleaning, feature engineering, modelling, and evaluation.",
       "Built XGBoost and MLP models for order-price and transport-time prediction with test-set MAE around 6%.",
+      "Supported smart logistics platform design for order, driver, and vehicle data structures and operational validation.",
     ],
   },
   {
-    title: "Surveying Engineer",
+    role: "Surveying Engineer",
     org: "Lvliang Architectural Survey and Design Institute",
-    date: "Jul 2022 – Dec 2023",
+    period: "Jul 2022 - Dec 2023",
     bullets: [
       "Delivered field surveying, geospatial data processing, remote sensing analysis, and UAV-based aerial photogrammetry for engineering projects.",
     ],
   },
 ];
 
-const achievements = [
+const awards = [
+  "COMP5703 Capstone Project: 91/100 (High Distinction).",
+  "INFO5992 Understanding IT Innovations: 83/100 (Distinction).",
+  "Multiple university scholarships and Second Prize in the National University Career Planning Competition.",
   "National Second-Class Athlete with awards in national and provincial track and field competitions.",
   "Finisher of the TCS Sydney Marathon and UT100 trail race.",
-  "Multiple university scholarships and Second Prize in the National University Career Planning Competition.",
+];
+
+const serviceItems = [
+  "Open to PhD applications, research assistant opportunities, and academic collaboration.",
+  "Available to share CV, transcripts, project reports, and supporting materials upon request.",
 ];
 
 export default function Home() {
   return (
-    <main className="page-shell">
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">Weiyi Tang</p>
-          <h1>
-            Data science, machine learning, and data engineering for reliable
-            decision-making.
-          </h1>
-          <p className="hero-text">
-            I am a Master of Engineering student at the University of Sydney,
-            preparing for PhD applications in machine learning, trustworthy AI,
-            and data-centric intelligent systems. My recent work spans LLM
-            reliability evaluation, statistical modelling, and real-time data
-            systems.
-          </p>
-          <div className="hero-actions">
-            <a className="primary-link" href="mailto:tangweiy777@163.com">
-              Contact for PhD opportunities
+    <main className="academic-page">
+      <header className="topbar">
+        <a className="brand" href="#top">
+          Weiyi Tang <span>(唐惟祎)</span>
+        </a>
+        <nav className="topnav" aria-label="Section navigation">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
             </a>
-            <a className="secondary-link" href="#projects">
-              View projects
-            </a>
-          </div>
-        </div>
-        <aside className="hero-card">
-          <div className="metric">
-            <span className="metric-label">Current degree</span>
-            <strong>University of Sydney</strong>
-            <p>Master of Engineering (Computer Science: Data Science and AI)</p>
-          </div>
-          <div className="metric">
-            <span className="metric-label">Research-ready project highlight</span>
-            <strong>COMP5703 Capstone: 91/100 (HD)</strong>
-            <p>Failure-aware LLM evaluation across 64,507 labelled samples.</p>
-          </div>
-          <div className="metric">
-            <span className="metric-label">Core strengths</span>
-            <p>Python, SQL, machine learning, data analysis, data pipelines, and model evaluation.</p>
-          </div>
-        </aside>
-      </section>
-
-      <section className="section-grid">
-        <div className="section-card">
-          <p className="section-kicker">Research Interests</p>
-          <ul className="tag-list">
-            {researchThemes.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="section-card">
-          <p className="section-kicker">Academic Snapshot</p>
-          <div className="snapshot-list">
-            <div>
-              <strong>Master of Engineering</strong>
-              <p>University of Sydney, 2024–2026</p>
-            </div>
-            <div>
-              <strong>Bachelor of Engineering</strong>
-              <p>Surveying and Mapping Engineering (UAV Track), Average 85.38/100</p>
-            </div>
-            <div>
-              <strong>Relevant distinction</strong>
-              <p>INFO5992 Understanding IT Innovations: 83/100 (DI)</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="content-section" id="projects">
-        <div className="section-heading">
-          <p className="section-kicker">Selected Projects</p>
-          <h2>Projects that connect research, modelling, and systems work.</h2>
-        </div>
-        <div className="stack">
-          {projects.map((project) => (
-            <article className="detail-card" key={project.title}>
-              <div className="detail-head">
-                <h3>{project.title}</h3>
-                <p>{project.meta}</p>
-              </div>
-              <ul>
-                {project.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            </article>
           ))}
-        </div>
-      </section>
+        </nav>
+      </header>
 
-      <section className="content-section">
-        <div className="section-heading">
-          <p className="section-kicker">Professional Experience</p>
-          <h2>Industry experience in forecasting, logistics systems, and geospatial engineering.</h2>
-        </div>
-        <div className="timeline">
-          {experience.map((item) => (
-            <article className="timeline-item" key={`${item.title}-${item.org}`}>
-              <div className="timeline-stamp">
-                <span>{item.date}</span>
-              </div>
-              <div className="timeline-body">
-                <h3>{item.title}</h3>
-                <p>{item.org}</p>
-                <ul>
-                  {item.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+      <div className="layout" id="top">
+        <aside className="sidebar">
+          <section className="profile-card">
+            <div className="avatar-shell" aria-hidden="true">
+              <div className="avatar-mark">WT</div>
+            </div>
+            <h1>Weiyi Tang</h1>
+            <p className="profile-role">PhD Applicant</p>
+            <p className="profile-school">University of Sydney</p>
+
+            <div className="profile-links">
+              <a href="mailto:tangweiy777@163.com">Email</a>
+              <a href="#projects">Projects</a>
+              <a href="#education">Education</a>
+              <a href="#awards">Awards</a>
+            </div>
+          </section>
+
+          <section className="interest-card">
+            <h2>Research Interests</h2>
+            <ul>
+              {researchInterests.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+
+        <div className="content">
+          <section className="section" id="about">
+            <h2>About</h2>
+            <p>
+              I am a Master of Engineering student at the University of Sydney
+              in Computer Science with a focus on Data Science and Artificial
+              Intelligence. My current interests are in trustworthy AI, LLM
+              evaluation, data-centric intelligent systems, and applied machine
+              learning.
+            </p>
+            <p>
+              My recent work combines model evaluation, statistical reasoning,
+              and data engineering. I am currently preparing applications for
+              PhD opportunities and would be glad to connect with supervisors
+              whose research aligns with reliable machine learning, LLM
+              evaluation, or data-driven intelligent systems.
+            </p>
+          </section>
+
+          <section className="section" id="news">
+            <h2>News</h2>
+            <div className="news-list">
+              {newsItems.map((item) => (
+                <div className="news-item" key={`${item.date}-${item.text}`}>
+                  <span>{item.date}</span>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="section" id="education">
+            <h2>Education</h2>
+            <div className="card-list">
+              {educationItems.map((item) => (
+                <article className="info-card" key={item.school}>
+                  <div className="info-head">
+                    <h3>{item.school}</h3>
+                    <span>{item.period}</span>
+                  </div>
+                  <p className="info-detail">{item.detail}</p>
+                  <p className="info-note">{item.note}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="section" id="projects">
+            <h2>Projects</h2>
+            <div className="card-list">
+              {projectItems.map((item) => (
+                <article className="info-card" key={item.title}>
+                  <div className="project-head">
+                    <h3>{item.title}</h3>
+                    <p>{item.meta}</p>
+                  </div>
+                  <ul className="bullet-list">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="section" id="experience">
+            <h2>Experience</h2>
+            <div className="card-list">
+              {experienceItems.map((item) => (
+                <article className="info-card" key={`${item.role}-${item.org}`}>
+                  <div className="info-head">
+                    <h3>{item.org}</h3>
+                    <span>{item.period}</span>
+                  </div>
+                  <p className="info-detail">{item.role}</p>
+                  <ul className="bullet-list">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="section" id="awards">
+            <h2>Awards</h2>
+            <div className="card-list">
+              <article className="info-card">
+                <ul className="bullet-list">
+                  {awards.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+              </article>
+            </div>
+          </section>
 
-      <section className="content-section">
-        <div className="section-heading">
-          <p className="section-kicker">Selected Coursework</p>
-          <h2>Coursework aligned with doctoral preparation in ML, statistics, and data systems.</h2>
+          <section className="section" id="services">
+            <h2>Services</h2>
+            <div className="card-list">
+              <article className="info-card">
+                <ul className="bullet-list">
+                  {serviceItems.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="contact-line">
+                  Contact: <a href="mailto:tangweiy777@163.com">tangweiy777@163.com</a>
+                </p>
+              </article>
+            </div>
+          </section>
         </div>
-        <div className="course-grid">
-          {coursework.map((course) => (
-            <article className="course-card" key={course.code}>
-              <span>{course.code}</span>
-              <h3>{course.title}</h3>
-              <p>{course.note}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section-grid">
-        <div className="section-card">
-          <p className="section-kicker">Achievements</p>
-          <ul className="simple-list">
-            {achievements.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="section-card">
-          <p className="section-kicker">Contact</p>
-          <h2 className="compact-heading">Open to PhD conversations and research collaboration.</h2>
-          <p className="contact-text">
-            If my background aligns with your lab or project, I would be glad to
-            share my CV, transcripts, and project materials.
-          </p>
-          <a className="primary-link" href="mailto:tangweiy777@163.com">
-            tangweiy777@163.com
-          </a>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }
