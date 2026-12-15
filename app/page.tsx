@@ -33,7 +33,7 @@ const newsItems = [
   },
   {
     date: "2024-06",
-    text: "Began my Master of Engineering at the University of Sydney in Computer Science (Data Science and AI).",
+    text: "Began my Master of Computer Science (Data Science and Artificial Intelligence) at the University of Sydney.",
   },
 ];
 
@@ -42,7 +42,7 @@ const educationItems = [
     school: "University of Sydney",
     period: "2024 - 2026",
     detail:
-      "Master of Engineering (Computer Science: Data Science and Artificial Intelligence)",
+      "Master of Computer Science (Data Science and Artificial Intelligence)",
     note: "Selected coursework: Machine Learning and Data Mining, Principles of Data Science, Data Engineering, Computational Statistical Methods, Database Management Systems.",
   },
   {
@@ -157,11 +157,10 @@ export default function Home() {
           <section className="section" id="about">
             <h2>About</h2>
             <p>
-              I am a Master of Engineering student at the University of Sydney
-              in Computer Science with a focus on Data Science and Artificial
-              Intelligence. My current interests are in trustworthy AI, LLM
-              evaluation, data-centric intelligent systems, and applied machine
-              learning.
+              I am a Master of Computer Science (Data Science and Artificial
+              Intelligence) graduate from the University of Sydney. My current
+              interests are in trustworthy AI, LLM evaluation, data-centric
+              intelligent systems, and applied machine learning.
             </p>
             <p>
               My recent work combines model evaluation, statistical reasoning,
