@@ -96,12 +96,30 @@ const experienceItems = [
   },
 ];
 
-const awards = [
-  "COMP5703 Capstone Project: 91/100 (High Distinction).",
-  "INFO5992 Understanding IT Innovations: 83/100 (Distinction).",
-  "Multiple university scholarships and Second Prize in the National University Career Planning Competition.",
-  "National Second-Class Athlete with awards in national and provincial track and field competitions.",
-  "Finisher of the TCS Sydney Marathon and UT100 trail race.",
+type AwardItem = {
+  text: string;
+  link?: {
+    label: string;
+    href: string;
+  };
+};
+
+const awards: AwardItem[] = [
+  { text: "COMP5703 Capstone Project: 91/100 (High Distinction)." },
+  { text: "INFO5992 Understanding IT Innovations: 83/100 (Distinction)." },
+  {
+    text: "Multiple university scholarships and Second Prize in the National University Career Planning Competition.",
+  },
+  {
+    text: "National Second-Class Athlete with awards in national and provincial track and field competitions.",
+  },
+  {
+    text: "Finisher of the TCS Sydney Marathon and UT100 trail race",
+    link: {
+      label: "UTMB Runner Profile",
+      href: "https://utmb.world/runner/6010533.weiyi.tang",
+    },
+  },
 ];
 
 const serviceItems = [
@@ -244,7 +262,22 @@ export default function Home() {
               <article className="info-card">
                 <ul className="bullet-list">
                   {awards.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item.text}>
+                      {item.text}
+                      {item.link ? (
+                        <>
+                          {" ("}
+                          <a
+                            href={item.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {item.link.label}
+                          </a>
+                          {")."}
+                        </>
+                      ) : null}
+                    </li>
                   ))}
                 </ul>
               </article>
