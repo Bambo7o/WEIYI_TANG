@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bambo7o.github.io/WEIYI_TANG/sitemap.xml
